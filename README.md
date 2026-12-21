@@ -1,28 +1,46 @@
-# Portfolio + Admin CMS
+# Joseph · Portfolio + Admin CMS (Cloudflare Pages)
 
-A fast, dependency-free portfolio site (PHP 8 + MySQL) with a full admin panel.
-The design is inspired by the Lumora template from getlayers.ai: a soft grey canvas, an orange glow, bold tight type, glass pills and near-black sections.
+A fast portfolio site with a full admin panel, running entirely on Cloudflare's free tier:
+
+| Piece | Cloudflare service |
+|---|---|
+| Pages + admin (server-rendered) | **Pages Functions** (`functions/[[path]].js` → `src/app.js`) |
+| Content, messages, sessions | **D1** database `portfolio-db` |
+| Uploaded photos & CV | **KV** namespace bound as `MEDIA` |
+| CSS / JS | static files in `public/assets` |
+
+Live: https://joseph-portfolio.pages.dev · Admin: `/admin`
 
 ## Features
-- **Public site**: animated hero with a portrait, a live local-time pill, a rotating glass card, a tools marquee, proof counters, expertise cards, a live **AI-automation workflow animation** (n8n/Make/Zapier style), filterable projects, case-study pages, an experience and milestone timeline, skills, testimonials, an about section with a CV download and an AJAX contact form.
-- **Admin** (`/admin`): dashboard with a hire-readiness checklist; add, edit and delete Projects, Experience & Milestones, Expertise Areas, Skills and Testimonials; Profile & Site settings (photo, CV, headline, stats, socials, SEO, accent colour); Messages inbox; Account settings.
-- **SEO and performance**: JSON-LD (Person / CreativeWork), Open Graph tags, a canonical URL, semantic HTML and no JS framework. Assets are cache-busted and images are lazy-loaded.
-- **Security**: password hashing, CSRF on every form, login rate limiting, session timeout, prepared statements, escaped output, MIME-checked uploads, no script execution in `/uploads`.
+- **Public site**, inspired by the Lumora template from getlayers.ai and done in navy: animated hero with a portrait, a live local-time pill, a rotating glass card, a tools marquee, proof counters, expertise cards, a live **AI-automation workflow animation** (n8n/Make/Zapier style), filterable projects with case-study pages (`/project/<slug>`), an experience and milestone timeline, skills, testimonials, an about section with a CV download and an AJAX contact form.
+- **Admin**: dashboard with a hire-readiness checklist; add, edit and delete Projects, Experience & Milestones, Expertise Areas, Skills and Testimonials; Profile & Site settings (photo, CV, headline, stats, socials, SEO, accent colour); Messages inbox; Account settings.
+- **SEO**: server-rendered HTML, JSON-LD (Person / CreativeWork), Open Graph tags, canonical URLs, `sitemap.xml`, `robots.txt`.
+- **Security**: PBKDF2 password hashing, server-side sessions in D1, CSRF tokens and origin checks on every form, login rate limiting, auto-escaping templates, uploads checked by file signature, and a one-time setup protected by a `SETUP_KEY` secret.
 
-## Run locally (XAMPP)
-1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
-2. Open http://localhost/portfolio/install.php, create your admin account and (optionally) load the sample content.
-3. Log in at http://localhost/portfolio/admin/
-
-The database `portfolio` is created automatically. To use other credentials, create `config.local.php`:
-```php
-<?php return ['db_host' => 'localhost', 'db_name' => 'portfolio', 'db_user' => 'user', 'db_pass' => 'secret'];
+## Local development
+```bash
+npm install
+echo SETUP_KEY=choose-a-key > .dev.vars
+npm run db:migrate:local
+npx wrangler d1 execute portfolio-db --local --file seed/content.local.sql   # optional content
+npm run dev        # http://localhost:8788  → /admin/setup to create your admin
 ```
 
 ## Deploy
-Upload the files to any PHP 8.1+ host with MySQL, add `config.local.php` with the host's DB credentials, then visit `/install.php`. The installer locks itself once an admin exists.
+```bash
+npx wrangler login
+npx wrangler d1 create portfolio-db            # put the id in wrangler.toml
+npx wrangler kv namespace create MEDIA         # put the id in wrangler.toml
+npm run db:migrate                             # create tables on the live DB
+npx wrangler pages project create joseph-portfolio --production-branch main
+npx wrangler pages secret put SETUP_KEY --project-name joseph-portfolio
+npm run deploy
+```
+Then open `https://joseph-portfolio.pages.dev/admin/setup`, enter the setup key and create your admin. Setup locks itself once an admin exists.
 
 ## Content tips for hiring managers
 - Lead every project summary with the **outcome** ("cut response time to 30s") and add 2-3 metrics as `Label | Value` lines.
 - Add a Loom or YouTube demo URL to automation projects; the case-study page embeds it.
-- Upload a tall portrait (a transparent PNG/WebP works best) in Admin → Profile.
+- Upload a tall portrait (a transparent PNG/WebP works best) in Admin → Profile & Site.
+
+> The original PHP/MySQL version is in git history (commit `f715717`).

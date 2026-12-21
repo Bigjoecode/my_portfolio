@@ -31,3 +31,22 @@ document.querySelectorAll('input.filter[data-filter]').forEach(function (inp) {
   form.addEventListener('submit', function () { dirty = false; });
   window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 })();
+
+// Clickable table rows
+document.querySelectorAll('tr[data-href]').forEach(function (tr) {
+  tr.addEventListener('click', function (e) {
+    if (e.target.closest('a,button,input')) return;
+    location.href = tr.dataset.href;
+  });
+});
+
+// Confirm before destructive forms
+document.querySelectorAll('form[data-confirm]').forEach(function (f) {
+  f.addEventListener('submit', function (e) { if (!confirm(f.dataset.confirm)) e.preventDefault(); });
+});
+
+// Mobile sidebar
+(function () {
+  var b = document.getElementById('burger'), side = document.getElementById('side');
+  if (b && side) b.addEventListener('click', function () { side.classList.toggle('open'); });
+})();

@@ -1,7 +1,7 @@
-config.local.php
-uploads/*
-!uploads/.htaccess
-!uploads/.gitkeep
+node_modules/
+.wrangler/
+.dev.vars
+seed/*.local.sql
 .DS_Store
 Thumbs.db
 .vscode/
