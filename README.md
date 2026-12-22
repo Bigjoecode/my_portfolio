@@ -44,3 +44,13 @@ Then open `https://joseph-portfolio.pages.dev/admin/setup`, enter the setup key 
 - Upload a tall portrait (a transparent PNG/WebP works best) in Admin → Profile & Site.
 
 > The original PHP/MySQL version is in git history (commit `f715717`).
+
+## Project mockups
+
+Generate a device mockup (desktop browser + phone) from any live site, then upload it as the project's cover image in `/admin`:
+
+```
+npm run mockup -- my-project https://example.com
+```
+
+The image is written to `tools/out/my-project-mockup.webp`. It needs Microsoft Edge installed (used headless).

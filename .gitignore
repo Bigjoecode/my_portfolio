@@ -6,3 +6,4 @@ seed/*.local.sql
 Thumbs.db
 .vscode/
 .idea/
+tools/out/
