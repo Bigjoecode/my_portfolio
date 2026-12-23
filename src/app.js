@@ -2,6 +2,7 @@ import { page, json, redirect, html } from './lib/html.js';
 import { loadSettings, first, run, get } from './lib/db.js';
 import { getSession, parseCookies, cookie, sameOrigin, clientIp } from './lib/auth.js';
 import { serveMedia } from './lib/media.js';
+import { notifyNewMessage } from './lib/notify.js';
 import { homePage } from './views/home.js';
 import { projectPage, notFoundPage } from './views/project.js';
 import * as A from './views/admin/pages.js';
@@ -70,6 +71,8 @@ async function contact(ctx) {
   const recent = (await first(env, "SELECT COUNT(*) AS n FROM messages WHERE ip = ? AND created_at > datetime('now','-10 minutes')", ip))?.n || 0;
   if (recent >= 3) return json({ ok: false, message: 'You have sent several messages already. Please try again in a few minutes.' }, 429);
   await run(env, 'INSERT INTO messages (name, email, company, topic, message, ip) VALUES (?,?,?,?,?,?)', name, email, company.slice(0, 200), topic.slice(0, 120), message, ip);
+  const job = notifyNewMessage(env, { name, email, company: company.slice(0, 200), topic: topic.slice(0, 120), message }, ctx.url.origin).catch((e) => console.error('notify', e));
+  if (ctx.waitUntil) ctx.waitUntil(job); else await job;
   return json({ ok: true, message: `Thanks ${name}! Your message is in. I'll get back to you soon.` });
 }
 

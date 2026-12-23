@@ -5,7 +5,7 @@ import { siteHead, siteNav, siteFooter, icon } from './layout.js';
 
 const CAT_ICON = { 'ai-automation': 'flow', 'full-stack': 'code', seo: 'chart', mobile: 'phone', software: 'cube' };
 const KINDS = { work: 'Experience', milestone: 'Milestones', certification: 'Certifications', education: 'Education' };
-const TOPICS = ['Full-time role', 'Contract / freelance', 'AI automation project', 'Just saying hi'];
+const TOPICS = ['Full-time role', 'Remote role', 'Contract / freelance', 'AI automation project', 'Just saying hi'];
 
 export async function homePage(ctx) {
   const { env, s } = ctx;

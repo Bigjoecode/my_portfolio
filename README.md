@@ -61,3 +61,15 @@ From your own screenshots (apps, dashboards, anything without a public URL):
 npm run mockup:images -- phones tools/out/app.webp s1.png s2.png s3.png
 npm run mockup:images -- window tools/out/tool.webp screen.png "App name"
 ```
+
+## Contact form notifications
+
+Messages are always saved and shown in **Admin → Messages**. To also be notified, set one or both secrets:
+
+```
+npx wrangler pages secret put RESEND_API_KEY --project-name chukwuemeka-joseph      # email via resend.com
+npx wrangler pages secret put NOTIFY_WEBHOOK_URL --project-name chukwuemeka-joseph  # JSON POST to n8n / Make / Zapier / Slack
+```
+
+Email goes to the contact email in Admin → Profile (override with `NOTIFY_EMAIL`). Without a verified domain, Resend's
+`onboarding@resend.dev` sender only delivers to the address the Resend account was created with. Redeploy after setting a secret.
