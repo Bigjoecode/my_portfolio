@@ -33,13 +33,16 @@ export async function storeUpload(env, file, kind = 'image') {
 }
 
 export async function deleteUpload(env, key) {
-  if (key && !/^https?:\/\//i.test(key)) await env.MEDIA.delete(key);
+  if (key && !/^https?:\/\//i.test(key)) {
+    await env.MEDIA.delete(key);
+    await caches.default.delete(mediaCacheKey(env, key)).catch(() => {});
+  }
 }
 
 export async function serveMedia(env, key, ctx) {
   if (!/^[\w.-]{1,80}$/.test(key)) return new Response('Not found', { status: 404 });
   const cache = caches.default;
-  const cacheKey = new Request('https://media.cache/' + key);
+  const cacheKey = mediaCacheKey(env, key);
   let res = await cache.match(cacheKey);
   if (res) return res;
   const { value, metadata } = await env.MEDIA.getWithMetadata(key, { type: 'arrayBuffer' });
@@ -54,4 +57,10 @@ export async function serveMedia(env, key, ctx) {
   });
   ctx.waitUntil(cache.put(cacheKey, res.clone()));
   return res;
+}
+
+// Bump MEDIA_CACHE_VERSION in wrangler.toml to drop every cached media file at once
+// (e.g. after deleting an image directly from KV).
+function mediaCacheKey(env, key) {
+  return new Request(`https://media.cache/v${env.MEDIA_CACHE_VERSION || '1'}/${key}`);
 }
