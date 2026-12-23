@@ -464,3 +464,13 @@ body:not(.is-loading) .loader{opacity:0;visibility:hidden}
 .gal-grid a:hover img{transform:scale(1.02)}
 .gal-grid figcaption{padding:14px 18px;font-size:14px;font-weight:600;color:var(--muted,#64748b);border-top:1px solid var(--line-l)}
 @media (max-width:760px){.gal-grid{grid-template-columns:1fr}}
+
+/* real (non-cutout) portrait photo in the hero */
+.hero-avatar{display:none}
+.hero.has-photo .hero-portrait{left:61%;height:min(82vh,880px)}
+.hero.has-photo .hero-portrait img{filter:none;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 42%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 42%,#000 52%,transparent 100%)}
+@media (max-width:1100px){
+  .hero.has-photo .hero-portrait{display:none}
+  .hero-avatar{display:block;width:84px;height:84px;border-radius:50%;overflow:hidden;margin:0 0 18px;border:3px solid #fff;box-shadow:0 10px 30px rgba(10,22,60,.18);background:#f3c9ad}
+  .hero-avatar img{display:block;width:230%;height:auto;max-width:none;margin:-6% 0 0 -65%}
+}

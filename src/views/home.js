@@ -56,7 +56,7 @@ export async function homePage(ctx) {
 <div class="loader" aria-hidden="true"><span class="logo-star">✦</span><span class="loader-name">${brand}</span></div>
 ${siteNav(ctx, true)}
 
-<section class="hero" id="top">
+<section class="hero${photo ? ' has-photo' : ''}" id="top">
     <div class="hero-bg" aria-hidden="true"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="ring"></div></div>
     <div class="hero-portrait" aria-hidden="${photo ? 'false' : 'true'}">
         ${photo ? html`<img src="${mediaUrl(photo)}" alt="Portrait of ${name}" fetchpriority="high">` : silhouette}
@@ -65,6 +65,7 @@ ${siteNav(ctx, true)}
 
     <div class="hero-inner">
         <div class="hero-left">
+            ${photo ? html`<span class="hero-avatar reveal"><img src="${mediaUrl(photo)}" alt="" width="84" height="84"></span>` : ''}
             <p class="eyebrow reveal"><span class="live-dot"></span>${get(s, 'eyebrow')}</p>
             <h1 class="hero-title split">${get(s, 'headline')}</h1>
             <p class="hero-intro reveal">${get(s, 'intro')}</p>

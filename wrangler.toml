@@ -3,7 +3,7 @@ pages_build_output_dir = "public"
 compatibility_date = "2026-12-01"
 
 [vars]
-ASSET_VERSION = "2"
+ASSET_VERSION = "3"
 MEDIA_CACHE_VERSION = "3"
 
 [[d1_databases]]
