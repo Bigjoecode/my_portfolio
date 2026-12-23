@@ -54,3 +54,10 @@ npm run mockup -- my-project https://example.com
 ```
 
 The image is written to `tools/out/my-project-mockup.webp`. It needs Microsoft Edge installed (used headless).
+
+From your own screenshots (apps, dashboards, anything without a public URL):
+
+```
+npm run mockup:images -- phones tools/out/app.webp s1.png s2.png s3.png
+npm run mockup:images -- window tools/out/tool.webp screen.png "App name"
+```
