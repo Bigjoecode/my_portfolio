@@ -107,7 +107,7 @@ On a typical week I''m wiring LLM agents into CRMs with n8n, shipping a Next.js 
 I care about **measurable outcomes**: hours saved, leads captured, milliseconds removed, revenue unlocked. Edit this text in Admin → Profile.'),
  ('location','Remote · Worldwide'),
  ('timezone','America/New_York'),
- ('email','hello@example.com'),
+ ('email','joe.techprojects@gmail.com'),
  ('phone',''),
  ('availability','Available for hire'),
  ('photo',''),
