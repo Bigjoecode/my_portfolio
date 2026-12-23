@@ -93,3 +93,15 @@ export function isValidUrl(v) {
     return false;
   }
 }
+
+/** Parse a gallery column ("key|caption" per line) into [{ key, caption }]. */
+export function galleryItems(text) {
+  return String(text || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+    const i = l.indexOf('|');
+    return i < 0 ? { key: l, caption: '' } : { key: l.slice(0, i).trim(), caption: l.slice(i + 1).trim() };
+  }).filter((g) => g.key);
+}
+
+export function galleryText(items) {
+  return items.map((g) => g.key + (g.caption ? '|' + g.caption.replace(/[\r\n|]+/g, ' ') : '')).join('\n');
+}

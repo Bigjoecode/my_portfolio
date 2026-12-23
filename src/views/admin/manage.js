@@ -2,7 +2,7 @@
 import { html, raw, redirect } from '../../lib/html.js';
 import { all, first, run } from '../../lib/db.js';
 import { storeUpload, deleteUpload } from '../../lib/media.js';
-import { slugify, mediaUrl, truncate, normalizeUrl, isValidUrl } from '../../lib/util.js';
+import { slugify, mediaUrl, truncate, normalizeUrl, isValidUrl, galleryItems, galleryText } from '../../lib/util.js';
 import { entities } from '../../entities.js';
 import { adminPage, csrfField } from './layout.js';
 
@@ -20,7 +20,10 @@ export async function manage(ctx, key, action, id) {
     if (f.get('op') === 'delete' && id) {
       const row = await first(env, `SELECT * FROM ${key} WHERE id = ?`, id);
       if (row) {
-        for (const [n, d] of Object.entries(fields)) if (d.type === 'image') await deleteUpload(env, row[n]);
+        for (const [n, d] of Object.entries(fields)) {
+          if (d.type === 'image') await deleteUpload(env, row[n]);
+          if (d.type === 'gallery') for (const g of galleryItems(row[n])) await deleteUpload(env, g.key);
+        }
         await run(env, `DELETE FROM ${key} WHERE id = ?`, id);
         ctx.setFlash(ent.single + ' deleted.');
       }
@@ -44,6 +47,20 @@ export async function manage(ctx, key, action, id) {
               const u = normalizeUrl(f.get(name + '_url'));
               if (isValidUrl(u)) data[name] = u; else errors.push(d.label + ' URL is not valid.');
             }
+            break;
+          }
+          case 'gallery': {
+            const kept = [];
+            for (const [i, g] of galleryItems(existing?.[name]).entries()) {
+              if (f.get(`${name}_rm_${i}`)) { await deleteUpload(env, g.key); continue; }
+              const cap = f.get(`${name}_cap_${i}`);
+              kept.push({ key: g.key, caption: typeof cap === 'string' ? cap.trim() : g.caption });
+            }
+            for (const file of f.getAll(name)) {
+              const up = await storeUpload(env, file, 'image');
+              if (up) kept.push({ key: up, caption: '' });
+            }
+            data[name] = galleryText(kept);
             break;
           }
           case 'url': {
@@ -145,7 +162,7 @@ function renderForm(ctx, key, row, old) {
     <div class="form-grid">
     ${Object.entries(ent.fields).map(([name, d]) => {
       const val = old ? (old[name] ?? '') : row ? (row[name] ?? '') : (d.default ?? '');
-      const wide = ['textarea', 'rich', 'image'].includes(d.type) || name === 'title' || name === 'summary';
+      const wide = ['textarea', 'rich', 'image', 'gallery'].includes(d.type) || name === 'title' || name === 'summary';
       let input;
       if (d.type === 'checkbox') {
         const checked = old ? !!old[name] : !!val;
@@ -163,6 +180,16 @@ function renderForm(ctx, key, row, old) {
                 <input type="url" name="${name}_url" placeholder="…or paste an image URL">
                 ${cur ? html`<label class="check small"><input type="checkbox" name="${name}_remove" value="1"> Remove current image</label>` : ''}
             </div>
+        </div>`;
+      } else if (d.type === 'gallery') {
+        const items = galleryItems(row?.[name]);
+        input = html`<div class="gal-field">
+            ${items.length ? html`<div class="gal-list">${items.map((g, i) => html`<div class="gal-item">
+                <img src="${mediaUrl(g.key)}" alt="">
+                <input type="text" name="${name}_cap_${i}" value="${g.caption}" placeholder="Caption (optional)">
+                <label class="check small"><input type="checkbox" name="${name}_rm_${i}" value="1"> Remove</label>
+            </div>`)}</div>` : html`<p class="muted small">No screenshots yet.</p>`}
+            <input type="file" id="f_${name}" name="${name}" accept="image/*" multiple>
         </div>`;
       } else input = html`<input id="f_${name}" name="${name}" type="${d.type === 'number' ? 'number' : 'text'}" value="${val}" ${d.type === 'url' ? raw('inputmode="url" placeholder="https://"') : ''}>`;
       return html`<div class="field ${wide ? 'wide' : ''} type-${d.type}">

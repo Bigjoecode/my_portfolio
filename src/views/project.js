@@ -1,6 +1,6 @@
 import { html } from '../lib/html.js';
 import { all, first, get } from '../lib/db.js';
-import { csvList, pairs, rich, projectCategories, mediaUrl } from '../lib/util.js';
+import { csvList, pairs, rich, projectCategories, mediaUrl, galleryItems } from '../lib/util.js';
 import { siteHead, siteNav, siteFooter, icon } from './layout.js';
 
 function embedUrl(v) {
@@ -37,6 +37,7 @@ export async function projectPage(ctx, slug) {
     author: { '@type': 'Person', name }, keywords: tech.join(', '),
   };
 
+  const gallery = galleryItems(p.gallery);
   const blocks = [['problem', 'The challenge'], ['solution', 'What I built'], ['results', 'Results & impact']].filter(([k]) => String(p[k] || '').trim());
 
   return html`${siteHead(ctx, { title: `${p.title} · Case study · ${name}`, description: p.summary || '', path: '/project/' + encodeURIComponent(p.slug), image: p.image ? mediaUrl(p.image) : '', jsonLd: [ld] })}
@@ -65,6 +66,8 @@ ${siteNav(ctx, false)}
         ? html`<img src="${mediaUrl(p.image)}" alt="${p.title}">`
         : html`<div class="work-gen big cat-${p.category}"><span class="wg-title">${p.title}</span></div>`}
 </div>
+
+${gallery.length ? html`<section class="container case-gallery"><h2 class="reveal">Screenshots &amp; proof</h2><div class="gal-grid ${gallery.length === 1 ? 'one' : ''}">${gallery.map((g) => html`<figure class="reveal"><a href="${mediaUrl(g.key)}" target="_blank" rel="noopener" title="Open full size"><img src="${mediaUrl(g.key)}" alt="${g.caption || p.title + ' screenshot'}" loading="lazy" decoding="async"></a>${g.caption ? html`<figcaption>${g.caption}</figcaption>` : ''}</figure>`)}</div></section>` : ''}
 
 ${metrics.length ? html`<section class="container case-metrics">${metrics.map((m) => html`<div class="reveal"><b>${m.value}</b><span>${m.label}</span></div>`)}</section>` : ''}
 

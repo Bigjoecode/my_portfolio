@@ -5,7 +5,7 @@
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 const [mode, out, ...rest] = process.argv.slice(2);
-const uri = (f) => `data:image/${f.endsWith('.png') ? 'png' : 'jpeg'};base64,` + fs.readFileSync(f).toString('base64');
+const uri = (f) => `data:image/${f.endsWith('.png') ? 'png' : f.endsWith('.webp') ? 'webp' : 'jpeg'};base64,` + fs.readFileSync(f).toString('base64');
 const bg = `background:radial-gradient(900px 600px at 18% 12%,#2a4fb8 0%,transparent 60%),radial-gradient(800px 600px at 90% 95%,#1e3a8a 0%,transparent 60%),linear-gradient(135deg,#0a1530,#050b1a);`;
 const grid = `<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px"></div>`;
 let body;

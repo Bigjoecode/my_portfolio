@@ -453,3 +453,14 @@ body:not(.is-loading) .loader{opacity:0;visibility:hidden}
 .socials a:hover{color:var(--dark)}
 .flow-lines path.live{stroke:#6ea8ff;filter:drop-shadow(0 0 6px #3b6fff)}
 .nav.on-dark,.menu-open .nav{--accent:var(--accent-hi)}
+/* Case-study screenshot / proof gallery */
+.case-gallery{margin-top:56px}
+.case-gallery h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;margin-bottom:22px}
+.gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.gal-grid.one{grid-template-columns:1fr}
+.gal-grid figure{margin:0;background:#fff;border:1px solid var(--line-l);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(5,11,26,.45)}
+.gal-grid a{display:block;cursor:zoom-in}
+.gal-grid img{display:block;width:100%;height:auto;transition:transform .6s var(--ease,ease)}
+.gal-grid a:hover img{transform:scale(1.02)}
+.gal-grid figcaption{padding:14px 18px;font-size:14px;font-weight:600;color:var(--muted,#64748b);border-top:1px solid var(--line-l)}
+@media (max-width:760px){.gal-grid{grid-template-columns:1fr}}

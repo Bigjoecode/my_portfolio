@@ -139,3 +139,7 @@ input[type=file]{margin:6px 0;font-size:13px}
   .checklist{columns:1}
   .img-field{flex-direction:column}
 }
+.gal-field .gal-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+.gal-item{border:1px solid #e5e7eb;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.gal-item img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#f1f5f9}
+.gal-item input[type=text]{font-size:13px;padding:6px 8px}

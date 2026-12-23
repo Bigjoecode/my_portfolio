@@ -23,6 +23,7 @@ export const entities = {
       metrics: { type: 'textarea', label: 'Key metrics', help: 'One per line: <code>Label | Value</code> e.g. <code>Hours saved / month | 120+</code>' },
       tech: { type: 'tags', label: 'Tech / tools', help: 'Comma separated: n8n, OpenAI, Next.js' },
       image: { type: 'image', label: 'Cover image' },
+      gallery: { type: 'gallery', label: 'Screenshots / proof gallery', help: 'Shown on the case study under the results: screenshots, reports, before/after. Add several at once; captions are optional.' },
       live_url: { type: 'url', label: 'Live URL' },
       repo_url: { type: 'url', label: 'Source / repo URL' },
       video_url: { type: 'url', label: 'Demo video URL (YouTube / Loom / Vimeo)' },
