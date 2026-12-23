@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 ASSET_VERSION = "3"
-MEDIA_CACHE_VERSION = "3"
+MEDIA_CACHE_VERSION = "4"
 
 [[d1_databases]]
 binding = "DB"
