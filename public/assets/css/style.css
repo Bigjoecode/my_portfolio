@@ -474,3 +474,14 @@ body:not(.is-loading) .loader{opacity:0;visibility:hidden}
   .hero-avatar{display:block;width:84px;height:84px;border-radius:50%;overflow:hidden;margin:0 0 18px;border:3px solid #fff;box-shadow:0 10px 30px rgba(10,22,60,.18);background:#f3c9ad}
   .hero-avatar img{display:block;width:230%;height:auto;max-width:none;margin:-6% 0 0 -65%}
 }
+
+/* floating WhatsApp button */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:95;display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.wa-btn{width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(18,140,74,.38),0 0 0 0 rgba(37,211,102,.55);animation:waPulse 2.6s infinite;transition:transform .3s var(--ease)}
+.wa-btn .ico{width:30px;height:30px;stroke:#fff;stroke-width:1.9}
+.wa-label{background:#0b1530;color:#fff;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(10,22,60,.25);opacity:0;transform:translateX(8px);transition:.3s var(--ease);pointer-events:none;white-space:nowrap}
+.wa-float:hover .wa-btn,.wa-float:focus-visible .wa-btn{transform:scale(1.07)}
+.wa-float:hover .wa-label,.wa-float:focus-visible .wa-label{opacity:1;transform:none}
+@keyframes waPulse{70%{box-shadow:0 10px 28px rgba(18,140,74,.38),0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 10px 28px rgba(18,140,74,.38),0 0 0 0 rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){.wa-btn{animation:none}}
+@media (max-width:760px){.wa-float{right:16px;bottom:16px}.wa-btn{width:54px;height:54px}.wa-label{display:none}}

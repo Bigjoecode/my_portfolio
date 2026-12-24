@@ -190,7 +190,7 @@ const GROUPS = {
   },
   'Contact & social': {
     email: ['Public email', 'text'], phone: ['Phone (optional)', 'text'],
-    social_linkedin: ['LinkedIn URL', 'text'], social_github: ['GitHub URL', 'text'],
+    social_linkedin: ['LinkedIn URL', 'text'], social_whatsapp: ['WhatsApp link (https://wa.me/234…)', 'text'], social_github: ['GitHub URL', 'text'],
     social_x: ['X / Twitter URL', 'text'], social_upwork: ['Upwork URL', 'text'],
     social_youtube: ['YouTube URL', 'text'], social_dribbble: ['Dribbble URL', 'text'],
   },

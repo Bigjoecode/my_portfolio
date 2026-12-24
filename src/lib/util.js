@@ -57,7 +57,7 @@ export const projectCategories = {
 };
 
 export function socials(s) {
-  const map = { github: 'GitHub', linkedin: 'LinkedIn', x: 'X / Twitter', upwork: 'Upwork', youtube: 'YouTube', dribbble: 'Dribbble' };
+  const map = { github: 'GitHub', linkedin: 'LinkedIn', whatsapp: 'WhatsApp', x: 'X / Twitter', upwork: 'Upwork', youtube: 'YouTube', dribbble: 'Dribbble' };
   return Object.entries(map)
     .filter(([k]) => s['social_' + k])
     .map(([k, label]) => ({ key: k, label, url: s['social_' + k] }));

@@ -15,6 +15,7 @@ const ICONS = {
   'arrow-ur': '<path d="M7 17 17 7M8 7h9v9"/>',
   github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/>',
   linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>',
+  whatsapp: '<path d="M3.5 20.5 4.9 16.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M8.8 8.6c.2 3.2 3.4 6.4 6.6 6.6l1.2-1.5-2.1-1.1-.9.8c-1.1-.5-2.1-1.5-2.6-2.6l.8-.9-1.1-2.1z"/>',
   x: '<path d="M4 4l16 16M20 4 4 20"/>',
   upwork: '<path d="M3 6v6a4 4 0 0 0 8 0V6M11 12c1.5 4 3 6 6 6a4 4 0 0 0 0-8c-3 0-4 3-5 6l-1 6"/>',
   youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
@@ -101,6 +102,15 @@ export function siteNav(ctx, home = true) {
 </div>`;
 }
 
+// Floating WhatsApp button, shown when a WhatsApp link is set in Admin → Profile
+function waFloat(s) {
+  const url = get(s, 'social_whatsapp');
+  if (!/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(url)) return '';
+  const msg = encodeURIComponent("Hi Joe, I found your portfolio and I'd like to talk about a role/project.");
+  const href = url + (url.includes('?') ? '&' : '?') + 'text=' + msg;
+  return html`<a class="wa-float" href="${href}" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp"><span class="wa-label">Chat on WhatsApp</span><span class="wa-btn">${icon('whatsapp')}</span></a>`;
+}
+
 export function siteFooter(ctx) {
   const s = ctx.s;
   const brand = get(s, 'brand', 'Portfolio');
@@ -121,6 +131,7 @@ export function siteFooter(ctx) {
         <a href="#top" class="muted">Back to top ↑</a>
     </div>
 </footer>
+${waFloat(s)}
 <div class="cursor" aria-hidden="true"></div>
 <script src="/assets/js/main.js?v=${ctx.env.ASSET_VERSION || '1'}" defer></script>
 </body>
