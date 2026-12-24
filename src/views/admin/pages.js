@@ -222,6 +222,9 @@ export async function profile(ctx) {
       const photo = await storeUpload(env, f.get('photo'), 'image');
       if (photo) { await deleteUpload(env, get(s, 'photo')); await saveSetting(env, 'photo', photo); }
       else if (f.get('photo_remove')) { await deleteUpload(env, get(s, 'photo')); await saveSetting(env, 'photo', ''); }
+      const aboutPhoto = await storeUpload(env, f.get('about_photo'), 'image');
+      if (aboutPhoto) { await deleteUpload(env, get(s, 'about_photo')); await saveSetting(env, 'about_photo', aboutPhoto); }
+      else if (f.get('about_photo_remove')) { await deleteUpload(env, get(s, 'about_photo')); await saveSetting(env, 'about_photo', ''); }
       const resume = await storeUpload(env, f.get('resume'), 'doc');
       if (resume) { await deleteUpload(env, get(s, 'resume')); await saveSetting(env, 'resume', resume); }
       else if (f.get('resume_remove')) { await deleteUpload(env, get(s, 'resume')); await saveSetting(env, 'resume', ''); }
@@ -246,6 +249,15 @@ export async function profile(ctx) {
                     <input type="file" name="photo" accept="image/*" data-preview="photo">
                     <small class="help">Best: a tall cut-out (transparent PNG/WebP), about 1200×1500px, under 8 MB. It's placed in the centre of the hero.</small>
                     ${s.photo ? html`<label class="check small"><input type="checkbox" name="photo_remove" value="1"> Remove photo</label>` : ''}
+                </div>
+            </div>
+            <div class="img-field">
+                <div class="img-prev portrait" data-prev="about_photo">${s.about_photo ? html`<img src="${mediaUrl(s.about_photo)}" alt="">` : html`<span>Uses portrait</span>`}</div>
+                <div>
+                    <label>About section photo</label>
+                    <input type="file" name="about_photo" accept="image/*" data-preview="about_photo">
+                    <small class="help">Optional. Shown beside "About"; a normal photo works well (portrait, about 1000×1250px). Leave empty to reuse the portrait.</small>
+                    ${s.about_photo ? html`<label class="check small"><input type="checkbox" name="about_photo_remove" value="1"> Remove about photo</label>` : ''}
                 </div>
             </div>
             <div>

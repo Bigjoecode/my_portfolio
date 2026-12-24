@@ -27,6 +27,7 @@ export async function homePage(ctx) {
   const role = get(s, 'role_line');
   const photo = get(s, 'photo');
   const resume = get(s, 'resume');
+  const aboutPhoto = get(s, 'about_photo') || photo;
   const tools = csvList(get(s, 'trusted_by'));
   const cards = pairs(get(s, 'hero_cards'));
   const title = get(s, 'seo_title', `${name} · ${role}`);
@@ -247,7 +248,7 @@ ${testimonials.length ? html`
 
 <section class="section container about" id="about">
     <div class="about-photo reveal">
-        ${photo ? html`<img src="${mediaUrl(photo)}" alt="${name}" loading="lazy">` : html`<div class="about-ph"><span>${name.slice(0, 1)}</span></div>`}
+        ${aboutPhoto ? html`<img src="${mediaUrl(aboutPhoto)}" alt="${name}" loading="lazy">` : html`<div class="about-ph"><span>${name.slice(0, 1)}</span></div>`}
         <div class="about-badge"><span class="live-dot"></span>${get(s, 'availability', 'Open to opportunities')}</div>
     </div>
     <div class="about-text">
